@@ -1,0 +1,38 @@
+Loaded the CSV successfully with pandas
+Checked the first few rows (df.head())
+Checked data structure (df.info())
+Checked and removed duplicates (there were none)
+2️⃣ What we can do next — typical data cleanup for freelance projects
+Looking at your data, we see:
+Columns with missing values:
+ADDRESSLINE2 → mostly optional
+STATE → many missing
+POSTALCODE → some missing
+TERRITORY → some missing
+Columns to maybe transform:
+ORDERDATE → currently object, can convert to datetime
+SALES, QUANTITYORDERED, PRICEEACH → already numeric
+Suggested next steps
+Handle missing values
+Example:
+df["ADDRESSLINE2"] = df["ADDRESSLINE2"].fillna("")  # optional
+df["STATE"] = df["STATE"].fillna("Unknown")
+df["POSTALCODE"] = df["POSTALCODE"].fillna("Unknown")
+df["TERRITORY"] = df["TERRITORY"].fillna("Unknown")
+Convert ORDERDATE to datetime
+df["ORDERDATE"] = pd.to_datetime(df["ORDERDATE"])
+This lets you do time-based analysis (monthly, quarterly, yearly sales)
+Create summary CSVs for freelancing samples
+Total sales by product line:
+sales_by_product = df.groupby("PRODUCTLINE")["SALES"].sum().sort_values(ascending=False)
+sales_by_product.to_csv("sales_by_product.csv")
+Total sales by country:
+sales_by_country = df.groupby("COUNTRY")["SALES"].sum().sort_values(ascending=False)
+sales_by_country.to_csv("sales_by_country.csv")
+You now have cleaned and summarized data, which can be shown to clients.
+Save the cleaned dataset
+df.to_csv("sales_data_cleaned.csv", index=False)
+💡 After these steps, your portfolio-ready data files are:
+sales_data_cleaned.csv → cleaned data
+sales_by_product.csv → summary by product
+sales_by_country.csv → summary by country
